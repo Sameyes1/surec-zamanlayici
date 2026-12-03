@@ -76,9 +76,16 @@ def print_report(results, gantt):
 
     # Basit metin tabanlı Gantt şeması
     print("\nGantt:")
-    print("".join(f"| {pid} " for pid, _, _ in gantt) + "|")
-    print(f"{gantt[0][1]}" + "".join(f"{'':>{len(pid) + 3}}{end}" for pid, _, end in gantt))
-
+    bar, times = "", ""
+    for pid, start, end in gantt:
+        # Her hücre, hem süreç adına hem de zaman değerinin hanesine yetecek genişlikte
+        width = max(len(pid) + 4, len(str(start)) + 2)
+        bar += "|" + pid.center(width - 1)
+        times += str(start).ljust(width)
+    bar += "|"
+    times += str(gantt[-1][2])
+    print(bar)
+    print(times)
 
 # ---------------------------------------------------------------
 # Testler
