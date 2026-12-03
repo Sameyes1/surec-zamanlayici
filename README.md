@@ -22,6 +22,7 @@ process-scheduler/
 ├── README.md
 ├── .gitignore
 ├── main.py                  # 4. kişi: arayüz + entegrasyon
+├── fifo_demo.py             # 1. kişi: FIFO için canlı demo
 ├── algorithms/
 │   ├── __init__.py
 │   ├── fifo.py
@@ -30,7 +31,8 @@ process-scheduler/
 └── report/
     ├── fifo.md
     ├── sjf.md
-    └── round_robin.md
+    ├── round_robin.md
+    └── images/              # rapor görselleri (test ekran görüntüleri)
 ```
 
 ## Veri Sözleşmesi (ÖNEMLİ – tüm algoritmalar uymalı)
@@ -87,6 +89,12 @@ Her algoritmanın kendi testlerini çalıştırmak için (proje kök dizininden)
 python algorithms/fifo.py
 python algorithms/sjf.py
 python algorithms/round_robin.py
+```
+
+FIFO canlı demosu (süreç bilgilerini kullanıcıdan alır):
+
+```bash
+python fifo_demo.py
 ```
 
 Ana program (4. kişi tamamlayınca):
