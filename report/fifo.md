@@ -64,6 +64,8 @@ Gantt şeması:
 
 **Yorum:** Uzun süreç (P1) başta olduğu için kısa süreçler çok bekledi. Aynı süreçler P2, P3, P1 sırasıyla gelseydi bekleme süreleri 0, 3 ve 6 olur, ortalama bekleme **3.00**'a düşerdi. Bu durum FIFO'nun **konvoy etkisini** (convoy effect) açıkça gösterir.
 
+![FIFO test çıktısı](images/fifo_test.png)
+
 ### Test 2: Farklı geliş zamanları
 
 | Süreç | Geliş | Burst | Başlama | Bitiş | Tamamlanma | Bekleme |
