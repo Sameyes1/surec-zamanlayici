@@ -1,7 +1,7 @@
 """
 SJF (Shortest Job First - Non-Preemptive) Süreç Zamanlama Algoritması
 ---------------------------------------------------------------------
-Hazırlayan: İbrahim Mahmut Doğan (<OKUL_NO>) - İşletim Sistemleri, Bilgisayar Mühendisliği
+Hazırlayan: İbrahim Mahmut Doğan 1240606009 - İşletim Sistemleri, Bilgisayar Mühendisliği
 2. Kişi modülü. Entegrasyon (4. kişi) için sözleşme:
 
     sjf(processes) -> (results, gantt)
