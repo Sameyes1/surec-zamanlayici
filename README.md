@@ -13,7 +13,7 @@
 | 1. Kişi | Ada Uzunpınar / 1240606063 | FIFO (FCFS) algoritması | `algorithms/fifo.py` | ✅ Tamamlandı |
 | 2. Kişi | İbrahim Mahmut Doğan / 1240606009 | Shortest Job First (SJF) | `algorithms/sjf.py` | ✅ Tamamlandı |
 | 3. Kişi | Mustafa Doğan Özdin / 1240606054  | Round Robin | `algorithms/round_robin.py` | ✅ Tamamlandı |
-| 4. Kişi | _(ad soyad / okul no)_ | Arayüz, Gantt şeması, entegrasyon | `main.py` | ⏳ Bekliyor |
+| 4. Kişi | Can Şahinkayası / 1240606038 | Arayüz, Gantt şeması, entegrasyon | `main.py` | ⏳ Bekliyor |
 
 ## Klasör Yapısı
 
