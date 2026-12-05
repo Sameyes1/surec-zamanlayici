@@ -109,10 +109,12 @@ def gantt_goster(gantt):
     print(alt + "|")
     print(ust)
 
-    zaman = str(gantt[0][1])
-    for pid, start, end in gantt:
-        zaman += " " * max(1, len(str(pid)) // 2 + 2)
-        zaman += str(end)
+ zaman = str(gantt[0][1])
+
+for pid, start, end in gantt:
+    genislik = max(len(str(pid)) + 2, 7)
+    bosluk = genislik + 1 - len(str(end))
+    zaman += " " * bosluk + str(end)
 
     print(zaman)
     print("=" * 60)
