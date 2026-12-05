@@ -1,6 +1,7 @@
 """
 Round Robin (RR - Preemptive) Süreç Zamanlama Algoritması
 ------------------------------------------------------------
+Hazırlayan: Mustafa Doğan Özdin 1240606054 - İşletim Sistemleri, Bilgisayar Mühendisliği
 3. Kişi modülü. Entegrasyon (4. kişi) için sözleşme:
 
     round_robin(processes, quantum=2) -> (results, gantt)
