@@ -2,8 +2,8 @@ ROUND ROBIN ALGORİTMASI – RAPOR BÖLÜMÜ
 
 Ders         : İşletim Sistemleri
 Bölüm        : Bilgisayar Mühendisliği
-Hazırlayan   : (Ad Soyad)
-Okul No      : (Okul No)
+Hazırlayan   : Mustafa Doğan Özdin  
+Okul No      : 1240606054
 Proje        : Basit Süreç Zamanlayıcı (Grup Ödevi)
 Görev        : 3. Kişi – Round Robin (RR) Algoritması
 
