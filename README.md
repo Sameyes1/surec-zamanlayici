@@ -2,42 +2,109 @@
 
 **Ders:** İşletim Sistemleri · **Bölüm:** Bilgisayar Mühendisliği
 
-İşletim Sistemleri dersi grup ödevi. Bu proje; **FIFO (FCFS)**, **Shortest Job First (SJF)** ve **Round Robin** algoritmalarını kullanarak süreçleri zamanlar, sonuçları tablo ve Gantt şeması olarak gösterir.
+Bu proje; **FIFO (FCFS)**, **Shortest Job First (SJF)** ve **Round Robin** algoritmalarını kullanarak süreçleri zamanlar. Sonuçları tablo ve Gantt şeması olarak gösterir, ayrıca üç algoritmayı ortalama bekleme ve tamamlanma sürelerine göre karşılaştırır.
 
-**Dil:** Python 3
+**Dil:** Python 3 (ek paket gerekmez)
 
-## Ekip ve Görev Dağılımı
+## Proje Ekibi
 
-| Kişi | Ad Soyad / Okul No | Görev | Dosya | Durum |
-|------|--------------------|-------|-------|-------|
-| 1. Kişi | Ada Uzunpınar / 1240606063 | FIFO (FCFS) algoritması | `algorithms/fifo.py` | ✅ Tamamlandı |
-| 2. Kişi | İbrahim Mahmut Doğan / 1240606009 | Shortest Job First (SJF) | `algorithms/sjf.py` | ✅ Tamamlandı |
-| 3. Kişi | Mustafa Doğan Özdin / 1240606054  | Round Robin | `algorithms/round_robin.py` | ✅ Tamamlandı |
-| 4. Kişi | Can Şahinkayası / 1240606038 | Arayüz, Gantt şeması, entegrasyon | `main.py` | ✅ Tamamlandı |
+| Ad Soyad | Okul No | Görev |
+|----------|---------|-------|
+| Ada Uzunpınar | 1240606063 | FIFO (FCFS) algoritması |
+| İbrahim Mahmut Doğan | 1240606009 | Shortest Job First (SJF) algoritması |
+| Mustafa Doğan Özdin | 1240606054 | Round Robin algoritması |
+| Can Şahinkayası | 1240606038 | Arayüz, Gantt şeması ve entegrasyon |
+
+## Kurulum
+
+Programı çalıştırmak için bilgisayarında **Python 3.10 veya üzeri** kurulu olmalıdır. Başka bir kütüphane yüklemeye gerek yoktur.
+
+1. **Python'u kur** (kurulu değilse):
+   - Windows: [python.org/downloads](https://www.python.org/downloads/) adresinden indir. Kurulum ekranında **"Add python.exe to PATH"** kutusunu işaretle.
+   - macOS / Linux: Python 3 çoğunlukla kuruludur; değilse paket yöneticinle kur.
+2. **Kurulumu kontrol et:**
+   ```bash
+   python --version
+   ```
+   Windows'ta `python` çalışmazsa `py --version`, macOS/Linux'ta `python3 --version` dene. Aşağıdaki komutlarda da aynı şekilde `python` yerine uygun olanı kullan.
+3. **Projeyi indir:** GitHub sayfasındaki yeşil **Code** düğmesinden *Download ZIP* ile indirip klasöre çıkar, ya da:
+   ```bash
+   git clone <repo-linki>
+   ```
+4. **Terminali proje klasöründe aç** (`main.py` dosyasının bulunduğu klasör):
+   ```bash
+   cd surec-zamanlayici
+   ```
+
+## Çalıştırma
+
+```bash
+python main.py
+```
+
+Program bir menü açar:
+
+```
+1 - FIFO (FCFS)
+2 - SJF
+3 - Round Robin
+4 - Tum algoritmalari karsilastir
+0 - Cikis
+```
+
+1. Menüden bir algoritma seç.
+2. Süreç sayısını, ardından her sürecin **geliş zamanını** ve **CPU çalışma süresini (burst)** gir.
+3. Round Robin (veya karşılaştırma) seçtiysen **quantum** (zaman dilimi) değerini gir.
+4. Program süreç sonuç tablosunu (başlama, bitiş, bekleme ve tamamlanma süreleri, ortalamalar) ve **Gantt şemasını** ekrana basar.
+
+Hatalı girişlerde (harf, negatif sayı, sıfır burst gibi) program uyarı verip tekrar sorar.
+
+### Testleri çalıştırma
+
+Algoritmaların entegrasyon testleri:
+
+```bash
+python -m unittest discover -s . -p "test_main.py" -v
+```
+
+Her algoritmanın kendi testleri ve örnek çıktısı:
+
+```bash
+python algorithms/fifo.py
+python algorithms/sjf.py
+python algorithms/round_robin.py
+```
+
+Hepsinde başarılı sonuç, `OK` veya `Tüm testler başarılı.` çıktısıdır.
+
+FIFO için ayrıca küçük bir canlı demo da vardır:
+
+```bash
+python fifo_demo.py
+```
 
 ## Klasör Yapısı
 
 ```
-process-scheduler/
+surec-zamanlayici/
+├── main.py                  # Ana program: menü, tablo ve Gantt şeması
+├── fifo_demo.py             # FIFO için canlı demo
+├── test_main.py             # Entegrasyon testleri
 ├── README.md
-├── .gitignore
-├── main.py                  # 4. kişi: arayüz + entegrasyon
-├── fifo_demo.py             # 1. kişi: FIFO için canlı demo
 ├── algorithms/
-│   ├── __init__.py
-│   ├── fifo.py
-│   ├── sjf.py               # 2. kişi
-│   └── round_robin.py       # 3. kişi
-└── report/
+│   ├── fifo.py              # FIFO (FCFS) algoritması
+│   ├── sjf.py               # Shortest Job First algoritması
+│   └── round_robin.py       # Round Robin algoritması
+└── report/                  # Algoritma raporları
     ├── fifo.md
     ├── sjf.md
     ├── round_robin.md
-    └── images/              # rapor görselleri (test ekran görüntüleri)
+    └── images/              # Rapor görselleri (test ekran görüntüleri)
 ```
 
-## Veri Sözleşmesi (ÖNEMLİ – tüm algoritmalar uymalı)
+## Veri Yapısı
 
-Entegrasyonun sorunsuz olması için her algoritma aynı giriş ve çıkış biçimini kullanır.
+Üç algoritma da aynı giriş ve çıkış biçimini kullanır.
 
 **Giriş:** süreç listesi
 
@@ -48,7 +115,7 @@ processes = [
 ]
 ```
 
-**Çıkış:** `(results, gantt)` demeti
+**Çıkış:** `(results, gantt)`
 
 ```python
 results = [
@@ -56,7 +123,7 @@ results = [
      "start": 0, "completion": 5, "turnaround": 5, "waiting": 0},
     ...
 ]
-gantt = [("P1", 0, 5), ("P2", 5, 8)]   # (pid, başlangıç, bitiş); CPU boşsa pid = "IDLE"
+gantt = [("P1", 0, 5), ("P2", 5, 8)]   # (süreç, başlangıç, bitiş); CPU boşsa "IDLE"
 ```
 
 | Alan | Anlamı |
@@ -68,58 +135,10 @@ gantt = [("P1", 0, 5), ("P2", 5, 8)]   # (pid, başlangıç, bitiş); CPU boşsa
 | `turnaround` | Tamamlanma süresi = completion − arrival |
 | `waiting` | Bekleme süresi = turnaround − burst |
 
-**Fonksiyon imzaları:**
-
-```python
-fifo(processes)                      -> (results, gantt)
-sjf(processes)                       -> (results, gantt)
-round_robin(processes, quantum)      -> (results, gantt)
-```
-
-**Notlar**
-- Round Robin'de bir süreç Gantt'ta birden fazla parçaya bölünebilir (ör. `("P1", 0, 2)`, `("P1", 6, 8)`); liste biçimi aynı kalır.
-- Geçersiz girişte (`burst <= 0`, negatif `arrival`) `ValueError` fırlatılmalıdır.
-- Her algoritma dosyasında, `fifo.py` gibi, `if __name__ == "__main__":` altında kendi testleri bulunmalıdır.
-
-## Çalıştırma
-
-Her algoritmanın kendi testlerini çalıştırmak için (proje kök dizininden):
-
-```bash
-python algorithms/fifo.py
-python algorithms/sjf.py
-python algorithms/round_robin.py
-```
-
-FIFO canlı demosu (süreç bilgilerini kullanıcıdan alır):
-
-```bash
-python fifo_demo.py
-```
-
-Ana program (4. kişi tamamlayınca):
-
-```bash
-python main.py
-```
-
-## Git İş Akışı
-
-1. Herkes kendi dalında çalışır:
-   ```bash
-   git checkout -b sjf          # veya round-robin, arayuz
-   ```
-2. Değişiklikler commit'lenir ve push edilir:
-   ```bash
-   git add .
-   git commit -m "SJF algoritması eklendi"
-   git push origin sjf
-   ```
-3. GitHub'da **Pull Request** açılır, ekipten biri bakıp `main`'e birleştirir.
-4. Başkasının dosyasını değiştirmeyin; sorun varsa sahibine haber verin.
-
 ## Algoritmalar Kısaca
 
 - **FIFO (FCFS):** Süreçler geliş sırasına göre çalışır, kesilmez (non-preemptive). Basit ve adildir, ancak uzun süreç öndeyse kısa süreçler uzun bekler (konvoy etkisi).
 - **SJF:** Hazır süreçler arasından en kısa burst süresine sahip olan seçilir. Ortalama bekleme süresini düşürür; uzun süreçler açlık (starvation) yaşayabilir.
 - **Round Robin:** Her süreç sırayla bir zaman dilimi (time quantum) kadar çalışır, bitmezse kuyruğun sonuna gider. Etkileşimli sistemler için uygundur.
+
+Ayrıntılı açıklamalar, formüller ve test sonuçları için `report/` klasöründeki raporlara bakınız.
