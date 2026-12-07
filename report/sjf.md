@@ -1,7 +1,4 @@
 # SJF Algoritması – Rapor Bölümü
-
-> Bu dosya 2. kişi tarafından doldurulacaktır.
-
 # SJF (Shortest Job First) Algoritması – Rapor Bölümü
 
 | | |
@@ -11,7 +8,7 @@
 | **Hazırlayan** | İbrahim Mahmut Doğan |
 | **Okul No** | 1240606009 |
 | **Proje** | Basit Süreç Zamanlayıcı (Grup Ödevi) |
-| **Görev** | 2. Kişi – Shortest Job First (SJF) Algoritması |
+| **Görev** | Shortest Job First (SJF) Algoritması |
 
 ## 1. Giriş
 
