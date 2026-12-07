@@ -61,8 +61,6 @@ Gantt şeması:
 
 **Yorum:** Aynı veri setinde FIFO algoritması **17.00** ortalama bekleme süresi üretirken, SJF kısa süreçleri (P2 ve P3) öne alarak ortalama bekleme süresini **3.00**'a düşürmüş ve **konvoy etkisini (convoy effect)** ortadan kaldırmıştır.
 
-![SJF test çıktısı](images/sjf_test.png)
-
 ### Test 2: Farklı geliş zamanları
 
 | Süreç | Geliş | Burst | Başlama | Bitiş | Tamamlanma | Bekleme |
